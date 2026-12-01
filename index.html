@@ -4280,6 +4280,19 @@ footer p { font-size:13px; color:var(--text-dim); }
           <div class="tour-provider-cta">Browse Klook →</div>
         </div>
       </a>
+      <!-- 2026-12-01 (Jai): Eating Europe food tours, FareHarbor referral link.
+           Logo loads from Eating Europe's own site; if it can't load, the
+           name shows in its place. -->
+      <a class="tour-provider-card" href="https://fareharbor.com/embeds/book/eatingeurope-rome/?asn=tripmadeptyltd-eur&amp;asn-ref=TripMadePtyLtd&amp;full-items=yes&amp;flow=1748476" target="_blank" rel="noopener noreferrer sponsored">
+        <div class="tour-provider-logo-wrap" style="background:#ffffff;border-bottom:1.5px solid var(--border);">
+          <img src="https://www.eatingeurope.com/wp-content/uploads/2024/01/new-logo-1.svg" alt="Eating Europe" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;tour-provider-name&quot; style=&quot;margin:0;&quot;&gt;Eating Europe&lt;/span&gt;'">
+        </div>
+        <div class="tour-provider-body">
+          <div class="tour-provider-name">Eating Europe</div>
+          <div class="tour-provider-desc">Small-group food tours with local guides in Rome, Paris, Lisbon, Barcelona and more European cities.</div>
+          <div class="tour-provider-cta">Browse Eating Europe →</div>
+        </div>
+      </a>
     </div>
     <!-- The block below (search/country/city filters over embedded Viator widgets)
          was the original on-site Tours page, kept here but hidden rather than
@@ -5640,7 +5653,9 @@ const PARTNER_GROUPS = [
   { label: 'Tours & experiences', partners: [
     { name: 'Viator', logo: 'Viator', href: 'https://www.viator.com/?pid=P00317698&mcid=42383&medium=link&medium_version=selector' },
     { name: 'GetYourGuide', logo: 'GetYourGuide', href: 'https://www.getyourguide.com?partner_id=IGZD2IR&cmp=share_to_earn' },
-    { name: 'Klook', logo: 'Klook', href: 'https://www.klook.com/?aid=1410090' }
+    { name: 'Klook', logo: 'Klook', href: 'https://www.klook.com/?aid=1410090' },
+    // 2026-12-01 (Jai): Eating Europe food tours (FareHarbor referral link).
+    { name: 'Eating Europe', logo: null, img: 'https://www.eatingeurope.com/wp-content/uploads/2024/01/new-logo-1.svg', href: 'https://fareharbor.com/embeds/book/eatingeurope-rome/?asn=tripmadeptyltd-eur&asn-ref=TripMadePtyLtd&full-items=yes&flow=1748476' }
   ]},
   { label: 'eSIM', partners: [
     { name: 'Holafly', logo: 'Holafly', href: 'https://holafly.sjv.io/c/7745282/3856277/24764' }
