@@ -156,7 +156,10 @@ nav {
   }
   nav.nav-mobile-open .nav-collapse { display:flex; }
   .nav-links { flex-direction:column; align-items:stretch; gap:0; width:100%; }
-  .nav-links a, .nav-saved-link { width:100%; padding:14px 20px; border-radius:0; }
+  /* 2026-12-01: display:block so each menu link sits on its own line with its own
+     tap area; as inline links their padding overlapped, so the highlighted page
+     covered the link above it (e.g. Book your trip over Ask TripMade). */
+  .nav-links a, .nav-saved-link { display:block; box-sizing:border-box; width:100%; padding:14px 20px; border-radius:0; }
   .nav-divider { width:auto; height:1px; margin:8px 20px; }
   .nav-right {
     flex-direction:column; align-items:stretch; gap:10px;
@@ -929,6 +932,14 @@ details.chk-grp[open] .chk-chev { transform:rotate(180deg); }
 .trip-fb-f input, .trip-fb-f select { padding:11px 12px; border:1.5px solid var(--border-mid); border-radius:10px; font:inherit; font-size:14px; font-weight:400; color:var(--text); background:#fff; width:100%; box-sizing:border-box; }
 .trip-fb-btn { margin-top:12px; width:100%; }
 .trip-fb-err { color:var(--error, #C0392B); font-size:12.5px; margin:8px 0 0; }
+/* 2026-12-01 (Jai, phone check): iPhone date boxes have their own built-in width and
+   centred text, so they spilled out of the box and over the Guests box. Reset them
+   and lay the fields out as a tidy grid on phones. */
+.trip-fb-f { min-width:0; }
+.trip-fb-f input[type=date] { -webkit-appearance:none; appearance:none; min-width:0; max-width:100%; display:block; min-height:46px; text-align:left; }
+.trip-fb-f input[type=date]::-webkit-date-and-time-value { text-align:left; margin:0; }
+.trip-fb-f select { -webkit-appearance:none; appearance:none; min-height:46px; background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%); background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:32px; }
+@media (max-width:700px) { .trip-fb { padding:14px; } .trip-fb-row { flex-direction:column; gap:12px; } .trip-fb-f, .trip-fb-dest, .trip-fb-guests { flex:0 0 auto; width:100%; } }
 .trip-fb-link { display:inline-block; margin-top:10px; font-size:12.5px; color:var(--text-muted); text-decoration:underline; }
 /* 2026-12-01: Trip.com's stays box is a fixed 900x200 layout and gets cut off on phones, so phones get our own search box (same affiliate tags). */
 @media (max-width:700px) { #trip-widget-box, #trip-direct-link { display:none !important; } #trip-fallback { display:block !important; } }
@@ -4066,7 +4077,7 @@ footer p { font-size:13px; color:var(--text-dim); }
             <label class="trip-fb-f"><span>Check-out</span><input id="tfb-out" type="date"></label>
             <label class="trip-fb-f trip-fb-guests"><span>Guests</span><select id="tfb-adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
           </div>
-          <button type="button" class="btn-primary trip-fb-btn" onclick="tripFallbackSearch()">Search hotels on Trip.com →</button>
+          <button type="button" class="btn-primary trip-fb-btn" onclick="tripFallbackSearch()">Search hotels on Trip.com&nbsp;→</button>
           <p class="trip-fb-err" id="tfb-err" style="display:none;">Type where you're going first.</p>
         </div>
         <a class="trip-fb-link" id="trip-direct-link" href="https://www.trip.com/hotels/?Allianceid=10472680&amp;SID=330559720&amp;trip_sub1=book_direct&amp;trip_sub3=D19724084" target="_blank" rel="noopener noreferrer sponsored">Search box not showing? Search hotels on Trip.com directly ↗</a>
