@@ -930,14 +930,18 @@ details.chk-grp[open] .chk-chev { transform:rotate(180deg); }
 .trip-fb-btn { margin-top:12px; width:100%; }
 .trip-fb-err { color:var(--error, #C0392B); font-size:12.5px; margin:8px 0 0; }
 .trip-fb-link { display:inline-block; margin-top:10px; font-size:12.5px; color:var(--text-muted); text-decoration:underline; }
-.partners-slim-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:18px; }
+/* 2026-12-01: Trip.com's stays box is a fixed 900x200 layout and gets cut off on phones, so phones get our own search box (same affiliate tags). */
+@media (max-width:700px) { #trip-widget-box, #trip-direct-link { display:none !important; } #trip-fallback { display:block !important; } }
+.partners-slim-inner { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:10px; }
 .partners-slim-lbl { flex-shrink:0; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); }
-.partners-slim-row { display:flex; flex-wrap:nowrap; gap:10px; overflow-x:auto; scrollbar-width:none; flex:1; justify-content:space-between; }
+/* 2026-12-01 (Jai): all partners visible at once; tiles wrap onto a second line instead of sliding sideways. */
+.partners-slim-row { display:flex; flex-wrap:wrap; gap:8px; width:100%; justify-content:center; }
 .partners-slim-row::-webkit-scrollbar { display:none; }
-.partners-slim .partner-tile { width:auto; min-width:96px; flex:1 1 0; max-width:150px; height:42px; border-radius:8px; border-width:1px; padding:0 10px; }
+.partners-slim .partner-tile { width:92px; flex:0 0 auto; height:42px; border-radius:8px; border-width:1px; padding:0; }
+.partners-slim .partner-tile-text { padding:0 6px; }
 .partners-slim .partner-tile .tour-provider-logo-wrap img { max-width:84%; max-height:60%; }
 .partners-slim .partner-tile-text { font-size:13px; }
-@media (max-width:700px) { .partners-slim { padding:14px 16px; } .partners-slim-inner { flex-direction:column; align-items:stretch; gap:10px; } .partners-slim-lbl { text-align:center; } .partners-slim-row { justify-content:flex-start; } .partners-slim .partner-tile { flex:0 0 auto; min-width:104px; } }
+@media (max-width:700px) { .partners-slim { padding:14px 16px; } .partners-slim-inner { flex-direction:column; align-items:stretch; gap:10px; } .partners-slim-lbl { text-align:center; } .partners-slim-row { justify-content:center; } .partners-slim .partner-tile { flex:0 0 auto; width:calc((100% - 16px) / 3); min-width:0; } }
 .category-heading-wrap { max-width:900px; margin:0 auto; padding:20px 48px 0; scroll-margin-top:80px; }
 /* 2026-10-18: Book your trip spacing evened out. Every section = heading block, 20px gap, content, 48px to the next heading. */
 #page-tours .category-heading-wrap { padding:48px 48px 20px; }
@@ -4281,11 +4285,11 @@ footer p { font-size:13px; color:var(--text-dim); }
         </div>
       </a>
       <!-- 2026-12-01 (Jai): Eating Europe food tours, FareHarbor referral link.
-           Logo loads from Eating Europe's own site; if it can't load, the
-           name shows in its place. -->
+           Logo is the file Jai sent, embedded so it doesn't depend on
+           Eating Europe's site. The purple matches the logo's background. -->
       <a class="tour-provider-card" href="https://fareharbor.com/embeds/book/eatingeurope-rome/?asn=tripmadeptyltd-eur&amp;asn-ref=TripMadePtyLtd&amp;full-items=yes&amp;flow=1748476" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="tour-provider-logo-wrap" style="background:#ffffff;border-bottom:1.5px solid var(--border);">
-          <img src="https://www.eatingeurope.com/wp-content/uploads/2024/01/new-logo-1.svg" alt="Eating Europe" loading="lazy" onerror="this.outerHTML='&lt;span class=&quot;tour-provider-name&quot; style=&quot;margin:0;&quot;&gt;Eating Europe&lt;/span&gt;'">
+        <div class="tour-provider-logo-wrap" style="background:#7B50A0;">
+          <img src="data:image/webp;base64,UklGRtIRAABXRUJQVlA4IMYRAADwSwCdASrhAOEAPjEYi0QiIaESOhRoIAMEsbdwuqiIxw/sfbXSU7h/Yv2M9kqsf137p/tP/suBprby+fGP0f/Nf3P9n/83///lL6gP0n7AH6T/5H+4/4D/J/2j///LZ+wHuH/pf+y9QH9K/tP/H/wfu4/4r9pfcj/YfUA/lH9m9Z//newd+4vsAftF6tf+4/7P+e+Cz9sf+p/l/30+gr+Xf1z/bfmZ8gHoAegB2LHYt/l/x3/bDtnPU3tdxwnpfuj+H/L38gPv5/B96/yF/sfyd+AL1v/d/yy/Lnj8QBfln9l/035ff2/03P5L0O+Zb3AP1V/y/HJUAP53/Yv+R92Px+/8f+q88X0j/3/898BH8//sn/O/v37y/FB64/3A9kf9lxjfPqCH1BD6gh9QQ+oIfUEORyIiMRysKFY0hEmYYpuvXMnpesOUr7CPBwGIl3cnTy4z8VT2UDmEvY6yVXZ5bcNGBOWkd4BCFVvuToPdBHnRs+0K4piO2qHAaMCdMCJ+JmGYKJ4+l+aFAYPOsbvWNg4IhJOUql5Vv8Fow7GB1Fl1cGhnn1CDd6xuu0TYMadPmaVnxJRaACRzkd/0J4UG75/enThowJ0YE6MBx7E6rRxUO5/b8RGUALshJTFvTkav98DA1xxuTgRM8BZbrKQCsSW2f3Pdzf16dK8u15hVVtYI93sIPfguf6uE1VUE9qrp70a4nBSnoVhewMfsDidKIMm1BWk1ymj0SKmmbRj83CcyuwEgjrVLEGjn/dpQS/z5GkIKna0ChT0G3RxxWkcpX2ZkhmlNF5ATowJ0YE6MCdGBOjAnRgJAAP7+2WP/QLq+0zqvxaswLKUAABs9YMVH0jY1M4HjPWeN14YPtb6zMb3ibu0ULadfAGKFhJCYvS0Ao/G/PX0dKBK96UpuX0pAkQLxm3XZIT/FYDuk/GTRbZFuOJPjRi+ZGnRmjj+ZopOjkYZ+Db/QAgSsRo2GmbNxW3K3PaCfqRrNQRa7DSOqmBZoUI/u6UN0JYXprp0aNgCdG5d8rNNVGQMmMdLoL0tAuK4ReLtgU25XBicUW/NYDjzcuswXL0Iyt7YNWOEollBhCKO8p3sqy6077QOe4JACdHzLAjK/oi6ItZvMBPKlVe6WrUnfklMTr9P1H4iiD/xyvVmdfX9k0gTx/6N6WdqA944UmrT0GAi9/OY1sEKAExB8ZUXYdJiZ28sEp9LKTqNC3Vv4mTs9XXN1q/gtn0AY7p/e3kwu9vfnIPdTJY0mxflwMG7sCdW5wSgiHBMx1Ts3YvuymjncDSt2OaBKOB0ZpTET2sYuwHRZqGsCjodcG/OwrmJjYO5pcrU3QWS2PFDE3pswpUZYMnGllA6VNOW33LXvb/2bD2hAMfHN7kBgQgxXwbKbJrNUEnveD34VMA6GHOtmyywhufBXbStuEEKmrP0UR3HtgdJNPgtlSwAvHWXAiHf/BJWAVAGcL9oWjnpYvSZmVPocuRT7+MYyE+eFkH+6QfFAMSJ2P2iusKW5cBA1rFpymliuj+KVcdGihqC9bnPTq4LvS/p3SaAeZEnn2n4dh9xiZ3uCXYyy/zyszp8cDdee7I2HiFMUABYvjsiuwLpFBVDTAnLobreo0/EyYpABp9gJhGG5h24VckCcmlAFo3caIxKCnwsxoA49ceOZf/NqAxCcTAAzG4InMwkR3Wn2Gk6hhBO+4oSfps8bcvCaOk4JG+mNDeqI2OjC6zSVNpbVLc6WdCFWy5hr/YvGZHD6SX9QaeNG4l5R6o/tm4K5UfRrD40Ii20fT2MYsCd6l9LLILrP74BDyZ4w3kuHwORWav9xEZ365gZ9+UccpVAngSNBJQOwD4vO9x6NAFH2h/exkZ9/xmNtKBdQ2quj/mZ3pF3BlMDz7+PG0mRCnAhxQ4YDEM6+rg8KM1hz1s3miG881pMvwOghiXzwyR+l+jSLjUwvKg90Ar/jc6/7kqDYexRRET0/3qYo0ekjPGCPeu7HbQuOkdSMxwWOdeqPZ6/aoe/Mjr9D482Y+L754Q+nahiIhTAszpzgK1SU3VbLnGEpMK14q6FgobgkfDaMnVLiSybcFTDRFOY0/mI4PvOuzdmTvdAgVVoDsKSN/ZRdSNFkuLrChezbS5NUwbQV463GI0LeY5bwtn/H+7xKVu6UZG8PXRZj/sTZcwz6HQTxkXkQkll3+apYUD5EfZqw944+NGEII4Jy+E1xzCJqN2P4AAHAIjl9u053yjjRCxD+1XxKlg1JaXcsPTCpQ4B3HpDqYr5s3DV9+dIxvhfDu/sQfZSKxQE6Qxf3nkk2sigu+Ll8azwCCXMYag17z0zVUhoYOLqFHhyFhTOdgh7hkcdiJYz2qrRJeKcGRyio9ECp1Oqt2fLP6xV+aycM7zgOKZy22NkqJlZyHyB0lwthl0FgyU7nsRyrt7d4OvIfnOfyUpIiuBocqwYFDYyBv05eFI7A9Jkdr9j89oKv6yfxDiq1UfnWw9+7QgHwxfxNyX2sq/bSc8my0nEF2x6ktPMYzVBOk/N0RxajAgXfesV4zwKyaB4CEc7X/vKJy1Q9QdpmABzwfGPiL2+XMcPLFkQQ5D2NY+nnsOgrV7GwEez7xXVZd1AFM5kYCX9fa7WNZPc8NeUjHxb3O9hPOwrZWI3kiIF5c5V0P10RgQHNjN5jkbrgQ/Xs/gdewwk7Y1TKrgqpTkfhbyC+9TtyaupGkoYgxdzBFFZ8QLw86rvpFNpoMyUdbznC0cY8Fq17wJkbPbXOp/Dctt51Yz9qQwwK1C5QvRXfRAdsiLwShOsj+2HZhof8elzTN8vAsur5zBoJ5Qjj0nQwOguq3EwWBIbr3c6GnGD1fQ1sTpjpj/1WH8HT1wnwDUJVTL2l8tZORs+LUBR6lg4mW8WXJuRFI/P4MGBVl5X6f8gSgoabERhZOA5j1ySZueSkqAMekx2/+ixYjwoqvVYmvQdlCvaLHT35bl509/Gb4hPOuvaHB83oEFaevyWRtEAJIJ6OJg5TpA/ciGzSfDLK5PgyJFfmbMEpipevvzo75L6d9DYeCOmRxKfibT0CeR3zw2oXwksDd3qW5xAOONBuKsGOZAzAEuTR1ScffCCB3tG21tYZyQTjK7+aV4Ou5o6S1IAcuit/72245MZwij61L1KtLeYBiKAAFt3Tgzn5lOyGrqlAtZGj4+8T5fI9N1f3m3O0xlltEfx2oGzSaRNtB8qKa17XXGGesebHJPclP2ruoN+14pgwq8lIefmHWTyKyjq1YrQsraudR/f1Cqj22DUQvTUPjaKEmnO4irE8LsIB0oq9P9cjo1cQ/4IAAAB23gzVsj2mC6bEapYWoSQIEyriAsr4oV/2sPBPpvkgkhAWCCVqCttD576aKkve4dcxMUbyYA/77DCp8xqVkIbWGZUVesnLrHDg+VVvmDdvCtpPp4xLJMdqHWAtZqzEg8fBGdN5161e6wuwoX5fy/T01gT+sI7fQauwHWBRAyvyAI78RNnKauZDL+MJac4mf9pe1Q+ysK5fr8x4Pugp0cRclqXSQ78gEVFafmMkxJOkxuVthbZ9c96JCejzdw6xQ846+ms1L7Ni4R2vIIkzLAhdYJEIHm3/dIoQzxSK14KXH8CMpXKXqxKXESXiRoPmgp8BtqrDekgGElPVrPYSCDqmmC0VU4MXdBWFf8NT1d+C48JL6kIIah+N1/zKP5qAuHddVVN/bhxSqBaJe7+LhaGud85jIaYkdlu1VLLe7pFuL/4PyEMGQ34VT/JyVZa/NzRG8x50R3rflslqHLht4kej4LPV7qwf4YHDbQGhhAXvJfSfiN1FPqiQAW1AkMKJBf5vkzRq1pZtSKbjvxa3/9mQviH9S9vAg5PlJIh1ast68OK+enWeb6IkTgMTIMwOzDLElJ8Wj+0YibqVZ+VIMINpXfHhUMP2+iK/dRq15PtaopLlzXanu0z/h0vpkgxks/b6IyhZw0ZGoNETFC2ZqPg3j1LiAkEkSM5t1tla15o6hmC9tj1GUrubznYyKjtvjWnIowRgM//m94wvKVcKLCaElKhadpV3SkT4objfMqS6Jd150rt/ThZVgW6x2pYDfAmlLIpUfSrgK55H8NVmvGgvribK99WK3YmXTAUBkCLZXygS1xyK39GQzIme/anEyZ07xINFXEAo4O5MEzsHawVOP8NKwOOJAH6nWQjzN+Chpp6+xxrJ9oLcmo9GYPsPYbgRqm1WNH99ZzQb7U0dtGjwyNK5LJXrBxLa40D+fMDgnlihZ+iLDzgLZtdXJL4F8tlXfVcfBCdQXsmwRDZkJO2qKmBc3PMWTsz36/eAOvi9/EH5FG/2YumglkkKRwRXUR5NMcBOFz663fRFO9ZJugfg5IKcyiFIQmb+uoX0R8f1wQ9i6Hb+0QYiraYYRI53/eTt0WUj0KSQ1Wp+T6IIvrDyvwFhIdHsrq/zUpWs3C1S7dBCzsjMP4QRw20mdBJkIn+d+Z6q1DlU33RqOgb+QmE1SuDfjoEdqfv8WD2LiWIF43Fc8TL7HwJip634/Ndmjh4+i4JRz15fxpXPD1bFjfUU0+IDKcnBcKwWBP04DckOqkUXQjc6S/nd/J2YhA3H8CB1FViA+WLnSLBXraH4E13UQ4LDrZ3C5bbmrSTTR8MZqTkkKj/mHKoCJ/6ze/0TR4qBilehx4o9U342FOg7Cz0K9+tOUD6n7uXDyT7CgxMHbL3UHz05dgqscq5MQQk9GLHw78uJ17urvR+yoIZj22Q75Aqg1nlo8doNSmafuPJf13DdJTqTtFkx29ES3VB5T00BHUSaa4ACAxsFvyJ6zf/eGGOLT5rP++7kGj7VhWiGNkIAexrSk6DQc8feVa8W31fqhvsOVmdSmfQwJQ2NCrip3Q9UXAqzQcop3Ix2uqh1KHhf41TqrASDRPR5buXcYl3cJK4qsf4SDay2bkL9i4HeYP5xM7pyILJXi6ZTj5GGac6VDV9XCITz69P1LsxHY32K9kvtBrG0f+FIbAUI369YBr7Ia1DpDxBFV6Ai5Zl7D969IiZw8GZrpViNzu7sU7fevRTdSrwzrVOSKlxF4AyVsTBb56Q5cfYhxTGe/43Bi9BgnGsLUu6KsxmHks7DWhssAez77cg5IVjsp1vupUNQiRZ9UIu0np4dT2ZfETXA4vWe9UCO0SdsrWTJigEYTRU0RmYvNigXC91q8TyLGbeUChdyz027C5lv7Ym0y2Ow/cBYLs68CsF4v86CYIBUUJ+xiYgILVYUEILNCxebZsDzyopOv56TiD86VAa7JZpCJJ2qDM+X9nKlq6oXSvDWCCu0kqOKQvn8Ta9oR7ow3ab0WsMPD0zxBh09gU/aM8CoAZ3ijh0gOYRiIkf2vAKhdzvwO/OG9CeMlVw2Pgckbnvt5dTtG/1MapzHJ9/7O9WI+S+QtV5XrPxoa75psPD5ACCQdMLjRdL624yH+6t2fjrVsXiBJMVGMJVMU1hlOz+1WfQEvFd1fJcIy67fEhbKpZGkhawA2De38w9FPxsr2oplasNFaEmVi8M8gNZuhEonxCjqd7jidlfZJzsPfJZHL/PvTjWY1appXUoi+KHa2mItrsu+NvgGt7pVAArnUFNlLwFTKykZMAcxZx/zby3SGlu+nLGqBS3h8vfm76dSrgOagkKZfQs5TmGn3qcgQdjnjB1ZclnlB+NcFBctRXihXUOMRjeqFbv5Q6InibfzN0crVPcchC/hYkwxmqfhNM6/J817y++2377gzZ+b5XDD//om2R8msrPzS2neb3laHsFxtArIPwrVOZTy3J/T25vRTXloKq6tEPaL2f0Fz0seAAU1X/RFNcZvzyQV67p+SF6SyKqr+ID4AxZfhn82fHYWOTmgRZCE8DWrfvaKh31fqF7oirMmNha5wMgUX76t+1xnwHvvV3/Od35lPI/FDLy5hiu916cVKmeaJnPSHmgiG1rQGsLvjaBBC1sic7Kxv62I+oNnCh1mGxMc+ezLVOgzgcxiP6iUeBYYen5cnWZ7wmc7MEmCDQCIf/1/TBL7pxxniuOfhd4i7/0Ao1/zO/xc434kTiejC6qQUIAAAAAAAAAAAA==" alt="Eating Europe">
         </div>
         <div class="tour-provider-body">
           <div class="tour-provider-name">Eating Europe</div>
@@ -5655,7 +5659,7 @@ const PARTNER_GROUPS = [
     { name: 'GetYourGuide', logo: 'GetYourGuide', href: 'https://www.getyourguide.com?partner_id=IGZD2IR&cmp=share_to_earn' },
     { name: 'Klook', logo: 'Klook', href: 'https://www.klook.com/?aid=1410090' },
     // 2026-12-01 (Jai): Eating Europe food tours (FareHarbor referral link).
-    { name: 'Eating Europe', logo: null, img: 'https://www.eatingeurope.com/wp-content/uploads/2024/01/new-logo-1.svg', href: 'https://fareharbor.com/embeds/book/eatingeurope-rome/?asn=tripmadeptyltd-eur&asn-ref=TripMadePtyLtd&full-items=yes&flow=1748476' }
+    { name: 'Eating Europe', logo: 'Eating Europe', href: 'https://fareharbor.com/embeds/book/eatingeurope-rome/?asn=tripmadeptyltd-eur&asn-ref=TripMadePtyLtd&full-items=yes&flow=1748476' }
   ]},
   { label: 'eSIM', partners: [
     { name: 'Holafly', logo: 'Holafly', href: 'https://holafly.sjv.io/c/7745282/3856277/24764' }
@@ -9142,6 +9146,8 @@ async function checkTripWidget() {
   const fr = document.getElementById('S19788582');
   if (!fr) return;
   _tripWidgetChecked = true;
+  // 2026-12-01: phones always get our own box (Trip.com's is cut off there).
+  if (window.matchMedia && window.matchMedia('(max-width:700px)').matches) { showTripFallback('mobile'); return; }
   let blocked = false;
   try { await fetch(fr.src, { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }); } catch (e) { blocked = true; }
   try { if (!blocked && navigator.brave && await navigator.brave.isBrave()) blocked = true; } catch (e) {}
@@ -9153,7 +9159,7 @@ async function checkTripWidget() {
   }
   if (blocked) showTripFallback();
 }
-function showTripFallback() {
+function showTripFallback(reason) {
   const box = document.getElementById('trip-widget-box'), fb = document.getElementById('trip-fallback'), link = document.getElementById('trip-direct-link');
   if (box) box.style.display = 'none';
   if (link) link.style.display = 'none';
@@ -9163,7 +9169,7 @@ function showTripFallback() {
   const i = document.getElementById('tfb-in'), o = document.getElementById('tfb-out');
   if (i && !i.value) { i.value = iso(a); i.min = iso(today); }
   if (o && !o.value) { o.value = iso(b); o.min = iso(today); }
-  if (typeof tmTrack === 'function') tmTrack('trip_widget_fallback_shown');
+  if (typeof tmTrack === 'function') tmTrack(reason === 'mobile' ? 'trip_widget_mobile_box_shown' : 'trip_widget_fallback_shown');
 }
 function tripFallbackSearch() {
   const dest = (document.getElementById('tfb-dest').value || '').trim();
