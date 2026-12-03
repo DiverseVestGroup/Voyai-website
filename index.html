@@ -931,6 +931,11 @@ details.chk-grp[open] .chk-chev { transform:rotate(180deg); }
 .trip-fb-guests { flex:0 1 90px; }
 .trip-fb-f input, .trip-fb-f select { padding:11px 12px; border:1.5px solid var(--border-mid); border-radius:10px; font:inherit; font-size:14px; font-weight:400; color:var(--text); background:#fff; width:100%; box-sizing:border-box; }
 .trip-fb-btn { margin-top:12px; width:100%; }
+/* 2026-12-01 (Jai): Trip.com logo bar on top and the button in Trip.com blue, so the box reads as Trip.com's. */
+.trip-fb { overflow:hidden; }
+.trip-fb-brand { background:#2547FF; height:56px; margin:-16px -16px 16px; display:flex; align-items:center; justify-content:center; }
+.trip-fb-brand img { height:100%; max-height:none; max-width:60%; object-fit:contain; }
+.trip-fb .trip-fb-btn { background:#2547FF; box-shadow:0 4px 14px rgba(37,71,255,.28); }
 .trip-fb-err { color:var(--error, #C0392B); font-size:12.5px; margin:8px 0 0; }
 /* 2026-12-01 (Jai, phone check): iPhone date boxes have their own built-in width and
    centred text, so they spilled out of the box and over the Guests box. Reset them
@@ -939,7 +944,7 @@ details.chk-grp[open] .chk-chev { transform:rotate(180deg); }
 .trip-fb-f input[type=date] { -webkit-appearance:none; appearance:none; min-width:0; max-width:100%; display:block; min-height:46px; text-align:left; }
 .trip-fb-f input[type=date]::-webkit-date-and-time-value { text-align:left; margin:0; }
 .trip-fb-f select { -webkit-appearance:none; appearance:none; min-height:46px; background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%); background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:32px; }
-@media (max-width:700px) { .trip-fb { padding:14px; } .trip-fb-row { flex-direction:column; gap:12px; } .trip-fb-f, .trip-fb-dest, .trip-fb-guests { flex:0 0 auto; width:100%; } }
+@media (max-width:700px) { .trip-fb { padding:14px; } .trip-fb-brand { margin:-14px -14px 14px; } .trip-fb-row { flex-direction:column; gap:12px; } .trip-fb-f, .trip-fb-dest, .trip-fb-guests { flex:0 0 auto; width:100%; } }
 .trip-fb-link { display:inline-block; margin-top:10px; font-size:12.5px; color:var(--text-muted); text-decoration:underline; }
 /* 2026-12-01: Trip.com's stays box is a fixed 900x200 layout and gets cut off on phones, so phones get our own search box (same affiliate tags). */
 @media (max-width:700px) { #trip-widget-box, #trip-direct-link { display:none !important; } #trip-fallback { display:block !important; } }
@@ -4071,6 +4076,8 @@ footer p { font-size:13px; color:var(--text-dim); }
              blocked (Brave Shields and ad blockers block its /partners/ad/
              address). Opens Trip.com hotel results with our affiliate tags. -->
         <div class="trip-fb" id="trip-fallback" style="display:none;">
+          <!-- 2026-12-01 (Jai): Trip.com logo bar above the boxes; the logo is copied in from the Trip.com card below by fillTripFbBrand(). -->
+          <div class="trip-fb-brand" id="trip-fb-brand" aria-hidden="true"></div>
           <div class="trip-fb-row">
             <label class="trip-fb-f trip-fb-dest"><span>Where to?</span><input id="tfb-dest" type="text" placeholder="City or area, e.g. Bali" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();tripFallbackSearch();}"></label>
             <label class="trip-fb-f"><span>Check-in</span><input id="tfb-in" type="date"></label>
@@ -5330,9 +5337,41 @@ function _dealsToday() {
   try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date()); }
   catch (e) { return new Date().toISOString().slice(0, 10); }
 }
+// 2026-12-03: approved deals from the admin page (Supabase public.deals) are
+// loaded by loadDbDeals() below and shown alongside the DEALS list. A deal with
+// the same brand, title and city as one already in DEALS shows once.
+let DEALS_DB = [];
+function _dealsKey(d) { return [d.brand || '', d.title || '', d.city || ''].join('|').toLowerCase().replace(/\s+/g, ' ').trim(); }
 function _dealsLive() {
   const today = _dealsToday();
-  return DEALS.filter(function(d) { return d && d.country && d.title && d.url && (!d.expires || d.expires >= today); });
+  const seen = {};
+  return DEALS.concat(DEALS_DB).filter(function(d) {
+    if (!(d && d.country && d.title && d.url && (!d.expires || d.expires >= today))) return false;
+    const k = _dealsKey(d); if (seen[k]) return false; seen[k] = true; return true;
+  });
+}
+function _dealsHttps(v) { return (typeof v === 'string' && /^https:\/\//i.test(v)) ? v : ''; }
+async function loadDbDeals() {
+  try {
+    const res = await sb.from('deals')
+      .select('brand,country,city,type,title,detail,code,url,affiliate_url,expires,banner,image,logo,discount,was,now,currency,per,sort')
+      .order('sort', { ascending: true, nullsFirst: false })
+      .limit(300);
+    if (res.error || !Array.isArray(res.data)) return;
+    const num = function(v) { if (v === null || v === undefined || v === '') return undefined; const n = Number(v); return isFinite(n) ? n : undefined; };
+    const opt = function(v) { return (v === null || v === undefined || v === '') ? undefined : v; };
+    DEALS_DB = res.data.map(function(r) {
+      return {
+        brand: opt(r.brand), country: opt(r.country), city: opt(r.city), type: opt(r.type),
+        title: opt(r.title), detail: opt(r.detail), code: opt(r.code),
+        url: _dealsHttps(r.affiliate_url) || _dealsHttps(r.url) || undefined,
+        expires: r.expires ? String(r.expires).slice(0, 10) : undefined,
+        banner: opt(r.banner), image: _dealsHttps(r.image) || undefined, logo: _dealsHttps(r.logo) || undefined,
+        discount: opt(r.discount), was: num(r.was), now: num(r.now), currency: opt(r.currency), per: opt(r.per)
+      };
+    });
+    renderDeals();
+  } catch (e) { /* keep showing the DEALS list if the table can't be read */ }
 }
 function _dealsExpiry(s) {
   const p = String(s || '').split('-'); if (p.length !== 3) return '';
@@ -5438,6 +5477,7 @@ function dealsFitBanners() {
 }
 window.addEventListener('resize', dealsFitBanners);
 document.addEventListener('DOMContentLoaded', renderDeals);
+document.addEventListener('DOMContentLoaded', loadDbDeals);
 // ── MOBILE NAV (hamburger dropdown) ──────────────────────
 // Only the CSS toggling changes on mobile (see .nav-mobile-open in the
 // stylesheet) — the same nav-links/nav-right markup is reused for desktop
@@ -9170,7 +9210,16 @@ async function checkTripWidget() {
   }
   if (blocked) showTripFallback();
 }
+function fillTripFbBrand() {
+  const bar = document.getElementById('trip-fb-brand');
+  if (!bar || bar.firstChild) return;
+  const logo = document.querySelector('#page-tours .tour-provider-card img[alt="Trip.com"]');
+  if (logo) { const im = logo.cloneNode(false); im.removeAttribute('id'); bar.appendChild(im); }
+  else bar.style.display = 'none';
+}
+document.addEventListener('DOMContentLoaded', fillTripFbBrand);
 function showTripFallback(reason) {
+  fillTripFbBrand();
   const box = document.getElementById('trip-widget-box'), fb = document.getElementById('trip-fallback'), link = document.getElementById('trip-direct-link');
   if (box) box.style.display = 'none';
   if (link) link.style.display = 'none';
